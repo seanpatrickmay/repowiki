@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { Deps } from "../app.ts";
 import type { Route } from "../http/router.ts";
+import { redirect } from "../http/server.ts";
 import { SITE_PAGES, SITE_STYLE, SITE_STYLE_PATH, sitePage } from "../pages/site.ts";
 
 /** The same for every visitor, so the CDN may keep it a few minutes (ADR-0016). */
@@ -29,6 +30,11 @@ export function siteRoutes(deps: Deps): Route[] {
         headers: { ...CACHED, "content-type": "text/css; charset=utf-8" },
         body: SITE_STYLE,
       }),
+    },
+    {
+      method: "GET",
+      pattern: "/resume",
+      handler: async () => redirect(`${deps.config.appOrigin}/resume?sample=1`, 302),
     },
     {
       method: "GET",

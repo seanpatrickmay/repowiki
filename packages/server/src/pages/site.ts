@@ -9,8 +9,8 @@ import { LEGAL_PAGES } from "./legal.ts";
  */
 export const SITE_STYLE_PATH = "/_app/site.css";
 
-export const SITE_STYLE = `:root{color-scheme:light dark;--paper:#fff;--paper-2:#f6f7f9;--ink:#202122;--ink-2:#54595d;--rule:#a2a9b1;--rule-2:#d5d9de;--link:#2f5fbf;--link-ink:#fff;--yes:#d5f5dc;--yes-ink:#14532d;--no:#fbe0e0;--no-ink:#7f1d1d;--part:#fbf3c9;--part-ink:#5b4a00;--display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme: dark){:root{--paper:#101418;--paper-2:#1a1f25;--ink:#e8eaed;--ink-2:#a3abb3;--rule:#6f767d;--rule-2:#353b42;--link:#8fb0f0;--link-ink:#0b1220;--yes:#1d4d3e;--yes-ink:#c2f2d9;--no:#4d1d1d;--no-ink:#ffd3d3;--part:#4a4214;--part-ink:#fff1a6}}
+export const SITE_STYLE = `:root{color-scheme:light dark;--paper:#fff;--paper-2:#f6f7f9;--ink:#202122;--ink-2:#54595d;--rule:#a2a9b1;--rule-2:#d5d9de;--link:#2f5fbf;--link-ink:#fff;--hl-bg:rgba(47,95,191,.13);--hl-hi:rgba(47,95,191,.26);--yes:#d5f5dc;--yes-ink:#14532d;--no:#fbe0e0;--no-ink:#7f1d1d;--part:#fbf3c9;--part-ink:#5b4a00;--display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme: dark){:root{--paper:#101418;--paper-2:#1a1f25;--ink:#e8eaed;--ink-2:#a3abb3;--rule:#6f767d;--rule-2:#353b42;--link:#8fb0f0;--link-ink:#0b1220;--hl-bg:rgba(143,176,240,.18);--hl-hi:rgba(143,176,240,.34);--yes:#1d4d3e;--yes-ink:#c2f2d9;--no:#4d1d1d;--no-ink:#ffd3d3;--part:#4a4214;--part-ink:#fff1a6}}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}a{color:var(--link)}p,li{max-width:70ch}h1,h2,h3{text-wrap:balance}img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{border-bottom:1px solid var(--rule-2)}.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:12px}
@@ -21,12 +21,38 @@ export const SITE_STYLE = `:root{color-scheme:light dark;--paper:#fff;--paper-2:
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:.5rem;background:var(--paper);color:var(--link);padding:.25rem .5rem;z-index:1}.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:20px 0 10px}.button{display:inline-block;background:var(--ink);color:var(--paper);font-weight:700;padding:13px 20px;border-radius:8px;text-decoration:none}.button.alt{background:var(--link);color:var(--link-ink)}
 .fine{font-size:.86rem;color:var(--ink-2)}.ticks{list-style:none;padding:0;display:grid;gap:8px}.ticks li::before{content:"✓ ";color:var(--yes-ink);font-weight:700}
 .shot{border:1px solid var(--rule-2);border-radius:10px;overflow:hidden;background:var(--paper)}.shot img{max-height:380px;object-fit:cover;object-position:top;width:100%}.shot p{margin:0;padding:10px 14px;font-size:.92rem;border-top:1px solid var(--rule-2)}
+.demo-stage{border:1px solid var(--rule-2);border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.demo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--paper-2);border-bottom:1px solid var(--rule-2);font-size:.82rem;font-weight:700}
+.demo-badge{font-size:.74rem;padding:2px 8px;border-radius:999px;background:var(--yes);color:var(--yes-ink);font-weight:700}
+.demo-beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 14px;border-bottom:1px solid var(--rule-2);background:var(--paper);font-size:.76rem;color:var(--ink-2)}
+.demo-beat{background:var(--paper-2);border:1px solid var(--rule-2);border-radius:6px;padding:6px 8px}
+.demo-beat strong{display:block;color:var(--ink);font-size:.78rem}
+.demo-sheet{padding:14px 16px;display:grid;gap:8px;font-size:.86rem;line-height:1.48}
+.demo-name{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;border-bottom:1px solid var(--rule-2);padding-bottom:6px}
+.demo-name strong{font:700 1.05rem/1.2 var(--display)}
+.demo-sub{font-size:.76rem;color:var(--ink-2)}
+.demo-sec{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+.demo-proj{display:grid;gap:4px}
+.demo-proj-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-weight:700}
+.demo-tech{font-weight:400;font-style:italic;color:var(--ink-2);font-size:.82rem}
+.demo-bullets{margin:0;padding-left:16px;display:grid;gap:4px;font-size:.83rem}
+.demo-hl{display:inline;padding:1px 5px;border-radius:4px;background:var(--hl-bg);border-bottom:2px solid var(--link);color:var(--link);text-decoration:none;font-weight:600;animation:demoPulse 6s ease-in-out infinite}
+.demo-hl:hover{text-decoration:underline}
+.demo-hl.d2{animation-delay:1s}.demo-hl.d3{animation-delay:2s}.demo-hl.d4{animation-delay:3s}.demo-hl.d5{animation-delay:4s}
+@keyframes demoPulse{0%,100%{background:var(--hl-bg)}20%,35%{background:var(--hl-hi)}}
+@media (prefers-reduced-motion:reduce){.demo-hl{animation:none}}
+.demo-diff{margin:0;padding:10px 14px;background:var(--paper-2);border-top:1px solid var(--rule-2);font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+.demo-diff span{display:block;white-space:pre-wrap;word-break:break-word;padding:1px 5px;border-radius:3px}
+.demo-del{background:var(--no);color:var(--no-ink)}
+.demo-add{background:var(--yes);color:var(--yes-ink);margin-top:3px}
+.demo-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--rule-2);font-size:.86rem;background:var(--paper)}
+.demo-foot a{font-weight:700}
 .page{padding-block:28px 60px}.page h2{font:400 1.6rem/1.25 var(--display);border-bottom:1px solid var(--rule);padding-bottom:3px;margin:32px 0 10px}.page h3{font-size:1.05rem;margin:20px 0 4px}
 .infobox{float:right;width:21rem;max-width:100%;margin:0 0 16px 24px;border:1px solid var(--rule);background:var(--paper-2);border-collapse:collapse;font-size:.9rem}.infobox caption{font-weight:700;padding:6px}.infobox th,.infobox td{text-align:left;vertical-align:top;padding:5px 8px}
 .scroll{overflow-x:auto}table.data{border-collapse:collapse;margin:12px 0;font-size:.92rem}table.data th,table.data td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top}table.data thead th{background:var(--paper-2)}
 .y{background:var(--yes);color:var(--yes-ink)}.n{background:var(--no);color:var(--no-ink)}.p{background:var(--part);color:var(--part-ink)}
 .faq h2{font-size:1.25rem}.foot{border-top:1px solid var(--rule-2);margin-top:40px}.foot .wrap{display:flex;gap:16px;flex-wrap:wrap;padding-block:16px;font-size:.88rem;color:var(--ink-2)}
-@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px}.infobox{float:none;width:100%;margin:12px 0}}`;
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px}.demo-beats{grid-template-columns:minmax(0,1fr)}.infobox{float:none;width:100%;margin:12px 0}}`;
 
 export interface SitePage {
   title: string;
@@ -41,7 +67,7 @@ const AGREE = `<p class="fine">Signing in accepts the <a href="/terms">Terms</a>
 /** The public site's frame: header, the page, the footer with the legal pages. */
 export function sitePage(config: Config, page: SitePage): string {
   const title = page.title === "RepoWiki" ? "RepoWiki" : `${e(page.title)} · RepoWiki`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="description" content="${e(page.description)}"><link rel="stylesheet" href="${SITE_STYLE_PATH}"></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap"><a class="mark" href="/">RepoWiki</a><nav class="nav"><a href="/example">Example</a><a href="/pro">Pro</a><a href="/questions">Questions</a><a href="${signIn(config)}">Log in</a></nav></div></header><div id="content">${page.body(config)}</div><footer class="foot"><div class="wrap"><a href="/questions">Questions</a><a href="/pro">Pro</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><span>support@repowiki.app</span></div></footer></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="description" content="${e(page.description)}"><link rel="stylesheet" href="${SITE_STYLE_PATH}"></head><body><a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap"><a class="mark" href="/">RepoWiki</a><nav class="nav"><a href="${e(config.appOrigin)}/resume?sample=1">Resume Auto-Linker</a><a href="/example">Example</a><a href="/pro">Pro</a><a href="/questions">Questions</a><a href="${signIn(config)}">Log in</a></nav></div></header><div id="content">${page.body(config)}</div><footer class="foot"><div class="wrap"><a href="/questions">Questions</a><a href="/pro">Pro</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><span>support@repowiki.app</span></div></footer></body></html>`;
 }
 
 const home: SitePage = {
@@ -51,11 +77,39 @@ const home: SitePage = {
   body: (config) => `<section class="hero"><div class="wrap"><div>
 <span class="eyebrow">For internship and co-op applications</span>
 <h1>Show recruiters what you actually built.</h1>
-<p class="lead">RepoWiki reads your public GitHub projects and writes a page about each one: what it does, how it works, what it's built with, and which parts are in your commits. Its sentences cite the code and commits they describe, so a reader can look at the code behind each one.</p>
-<div class="cta"><a class="button" href="${signIn(config)}">Make my page with GitHub</a><a href="/example">See an example</a></div>${AGREE}
-<p class="fine">Your first project is free. No card. Ready in about 10 to 30 minutes.</p>
-<ul class="ticks"><li>One link for your resume, LinkedIn and application portals</li><li>Your part in group projects, read from git history</li><li>A wiki of your own code to prep for "walk me through a project"</li></ul>
-</div><a class="shot" href="/example"><img src="/_app/example-top.jpg" alt="An example RepoWiki page: Jordan Avery, a fictional student, with five projects" width="1280" height="1150"><p><strong>Read the example</strong> · Jordan Avery, a fictional student, and the wiki for AlphaSettler, a Catan AI in Rust</p></a></div></section>
+<p class="lead">RepoWiki reads your public GitHub projects and writes cited pages from your code and commits — then automatically links your PDF or LaTeX resume straight to the project and feature pages behind every bullet.</p>
+<div class="cta"><a class="button" href="${signIn(config)}">Make my page with GitHub</a><a class="button alt" href="${e(config.appOrigin)}/resume?sample=1">Try sample resume</a><a href="/example">See an example</a></div>${AGREE}
+<p class="fine">Your first project is free. Preview AI resume links free; export linked PDF or .tex with <a href="/pro">Pro</a>.</p>
+<ul class="ticks"><li>Auto-link your PDF or Overleaf <code>.tex</code> resume with zero layout shift</li><li>Deep links from resume bullets directly to cited RepoWiki feature pages</li><li>Your part in group projects, read from git history</li></ul>
+</div>
+<div class="demo-stage" aria-label="Resume Auto-Linker hero demo">
+  <div class="demo-bar"><span>Resume Auto-Linker · Live Preview</span><span class="demo-badge">PDF &amp; LaTeX · Zero Reflow</span></div>
+  <div class="demo-beats">
+    <div class="demo-beat"><strong>1. Upload PDF / .tex</strong>No layout change</div>
+    <div class="demo-beat"><strong>2. AI Auto-Links</strong>Verbatim matches only</div>
+    <div class="demo-beat"><strong>3. Verified Code</strong>1 click to citations</div>
+  </div>
+  <div class="demo-sheet">
+    <div class="demo-name"><strong>Jordan Avery</strong><span class="demo-sub">B.S. Computer Science · <a class="demo-hl" href="/example">repowiki.app/example</a></span></div>
+    <div class="demo-sec">Projects</div>
+    <div class="demo-proj">
+      <div class="demo-proj-head"><a class="demo-hl d1" href="/example">AlphaSettler</a><span class="demo-tech">Rust, Python, PyTorch</span></div>
+      <ul class="demo-bullets">
+        <li>Built <a class="demo-hl d2" href="/example">parallel MCTS search engine</a> in Rust achieving 1.8x rollout speedup.</li>
+        <li>Trained <a class="demo-hl d3" href="/example">PyTorch policy network</a> on 40k self-play Catan games.</li>
+      </ul>
+    </div>
+    <div class="demo-proj">
+      <div class="demo-proj-head"><a class="demo-hl d4" href="/example">LecteurAide</a><span class="demo-tech">TypeScript, SQLite</span></div>
+      <ul class="demo-bullets">
+        <li>Designed <a class="demo-hl d5" href="/example">spaced repetition scheduler</a> tracking 1,200+ French lemmas.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="demo-diff" aria-label="LaTeX href diff example"><span class="demo-del">- \\resumeItem{Built parallel MCTS search engine achieving 1.8x rollout speedup.}</span><span class="demo-add">+ \\resumeItem{Built \\href{.../alphasettler/wiki/mcts-search/}{parallel MCTS search engine} achieving 1.8x rollout speedup.}</span></div>
+  <div class="demo-foot"><span><strong>Try Jordan Avery's sample resume</strong></span><a href="${e(config.appOrigin)}/resume?sample=1">Open interactive sandbox &rarr;</a></div>
+</div>
+</div></section>
 <main class="wrap page">
 <table class="infobox"><caption>RepoWiki</caption><tbody>
 <tr><th scope="row">What it is</th><td>A cited page about your projects</td></tr>
@@ -110,6 +164,7 @@ const pro: SitePage = {
 <tr><th scope="row">New projects</th><td>1, ever</td><td>Up to 10 a month</td></tr>
 <tr><th scope="row">Rebuild before you publish</th><td class="y">Once</td><td class="y">Yes</td></tr>
 <tr><th scope="row">Refresh after a push</th><td class="n">No</td><td class="y">30 a month</td></tr>
+<tr><th scope="row">Resume Auto-Linker (PDF &amp; LaTeX)</th><td class="p">3 previews / day (view only)</td><td class="y">Unlimited previews + linked PDF &amp; .tex export</td></tr>
 <tr><th scope="row">Largest repository</th><td>1,000 files</td><td>3,000 files</td></tr>
 <tr><th scope="row">GitHub account age</th><td>30 days or more</td><td>Any</td></tr>
 <tr><th scope="row">A failed build</th><td colspan="2">Never counts against your plan</td></tr>
@@ -120,7 +175,8 @@ const pro: SitePage = {
 <li>"Up to 10" means at most 10 projects in your entry at once, and at most 10 new ones started in a month.</li>
 <li>Changed your mind before using Pro? Ask within 7 days of your first payment for a full refund. Once you start a build with Pro, that payment can't be refunded. See <a href="/refunds">Refunds</a>.</li></ul>
 <h2>During application season</h2>
-<ul><li><strong>Refresh after you push.</strong> Finish a feature in the middle of applying, refresh the project, and the entry shows it. A Free entry stays at the commit it was built from.</li>
+<ul><li><strong>Auto-link your PDF or Overleaf LaTeX resume.</strong> Upload your 1-page resume and download a cleanly hyperlinked PDF (native link annotations, zero reflow) or patched <code>.tex</code> file linking bullets straight to your RepoWiki feature pages.</li>
+<li><strong>Refresh after you push.</strong> Finish a feature in the middle of applying, refresh the project, and the entry shows it. A Free entry stays at the commit it was built from.</li>
 <li><strong>Show the project that fits each job.</strong> Add the project that fits each posting: the machine-learning one for a data internship, the web app for a front-end co-op.</li>
 <li><strong>Document the big one.</strong> Capstones and team projects often pass 1,000 files; Pro covers up to 3,000.</li>
 <li><strong>Pay for four months at a time.</strong> $15 covers four months of applying, 25% less than paying monthly. Cancel when you sign an offer, and your entry stays up.</li></ul>
