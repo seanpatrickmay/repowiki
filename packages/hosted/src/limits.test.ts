@@ -11,6 +11,7 @@ describe("plan limits (Contract spec §10)", () => {
       rebuildsBeforePublish: 1,
       correctionsPerProject: 3,
       correctionsPerMonth: null,
+      resumeMatchesPerDay: 3,
       maxIndexedFiles: 1000,
       monthlyUsdMicros: 1_000_000,
     });
@@ -22,6 +23,7 @@ describe("plan limits (Contract spec §10)", () => {
       rebuildsBeforePublish: 0,
       correctionsPerProject: null,
       correctionsPerMonth: 20,
+      resumeMatchesPerDay: null,
       maxIndexedFiles: 3000,
       monthlyUsdMicros: 4_000_000,
     });

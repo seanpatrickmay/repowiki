@@ -241,6 +241,8 @@ export const ACTIONS = [
   "account.delete",
   "project.takedown",
   "project.reinstate",
+  "resume.match",
+  "resume.export",
 ] as const;
 export const Action = z.enum(ACTIONS);
 export type Action = z.infer<typeof Action>;
