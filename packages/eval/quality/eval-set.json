@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "repos": [
+    {
+      "id": "50projects50days",
+      "repo": "bradtraversy/50projects50days",
+      "sha": "c92b0bc3a87fc95d44b89552b7b6a2eeb36ca481",
+      "kind": "web-app",
+      "description": "Fifty small static web projects in HTML, CSS and vanilla JavaScript, one folder each.",
+      "run": {
+        "stack": "static-html",
+        "install": [],
+        "start": "python3 -m http.server 8000",
+        "port": 8000,
+        "healthPath": "/"
+      },
+      "groundTruthSource": "readme-author-written",
+      "groundTruth": [
+        {
+          "id": "expanding-cards",
+          "title": "Expanding cards",
+          "keywords": ["expanding", "cards", "panel", "click", "active"]
+        },
+        {
+          "id": "progress-steps",
+          "title": "Progress steps",
+          "keywords": ["progress", "steps", "next", "prev", "circles"]
+        },
+        {
+          "id": "rotating-navigation",
+          "title": "Rotating navigation",
+          "keywords": ["rotating", "navigation", "menu", "rotate", "container"]
+        },
+        {
+          "id": "hidden-search",
+          "title": "Hidden search widget",
+          "keywords": ["search", "hidden", "widget", "input", "expand"]
+        },
+        {
+          "id": "blurry-loading",
+          "title": "Blurry loading",
+          "keywords": ["blurry", "loading", "blur", "percentage", "background"]
+        },
+        {
+          "id": "scroll-animation",
+          "title": "Scroll animation",
+          "keywords": ["scroll", "animation", "boxes", "viewport", "reveal"]
+        },
+        {
+          "id": "form-input-wave",
+          "title": "Form input wave",
+          "keywords": ["form", "input", "wave", "label", "login"]
+        }
+      ]
+    },
+    {
+      "id": "microblog",
+      "repo": "miguelgrinberg/microblog",
+      "sha": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+      "kind": "web-app",
+      "description": "The Flask Mega-Tutorial's example application: a microblogging site with users, followers and posts.",
+      "run": {
+        "stack": "flask-sqlite",
+        "install": [
+          "grep -v -e '^multidict' -e '^httpie' requirements.txt > /work/req.txt",
+          "pip install --user -r /work/req.txt",
+          "FLASK_APP=microblog.py python -m flask db upgrade"
+        ],
+        "start": "env FLASK_APP=microblog.py python -m flask run --host 0.0.0.0 --port 5000",
+        "port": 5000,
+        "healthPath": "/auth/login"
+      },
+      "groundTruthSource": "readme-author-written",
+      "groundTruth": [
+        {
+          "id": "authentication",
+          "title": "User registration and login",
+          "keywords": ["login", "register", "password", "authentication", "session"]
+        },
+        {
+          "id": "password-reset",
+          "title": "Password reset by email",
+          "keywords": ["password", "reset", "email", "token", "mail"]
+        },
+        {
+          "id": "profiles-followers",
+          "title": "Profiles and followers",
+          "keywords": ["profile", "follow", "followers", "avatar", "user"]
+        },
+        {
+          "id": "posts-timeline",
+          "title": "Posts and timeline",
+          "keywords": ["post", "posts", "timeline", "pagination", "explore"]
+        },
+        {
+          "id": "private-messages",
+          "title": "Private messages and notifications",
+          "keywords": ["message", "private", "notification", "unread", "inbox"]
+        },
+        {
+          "id": "search",
+          "title": "Full-text search",
+          "keywords": ["search", "elasticsearch", "index", "query", "results"]
+        },
+        {
+          "id": "background-tasks",
+          "title": "Background export tasks",
+          "keywords": ["background", "task", "export", "redis", "worker"]
+        },
+        {
+          "id": "translation-i18n",
+          "title": "Translation and localization",
+          "keywords": ["translate", "translation", "language", "babel", "localization"]
+        }
+      ]
+    },
+    {
+      "id": "eleventy-base-blog",
+      "repo": "11ty/eleventy-base-blog",
+      "sha": "8c6a4447437df8690ba194341a4d8ce056b8656e",
+      "kind": "web-app",
+      "description": "A starter blog for the Eleventy static site generator with posts, tags, a feed and a sitemap.",
+      "run": {
+        "stack": "node-eleventy",
+        "install": ["npm install"],
+        "start": "npx @11ty/eleventy --serve --port=8080",
+        "port": 8080,
+        "healthPath": "/"
+      },
+      "groundTruthSource": "readme-author-written",
+      "groundTruth": [
+        {
+          "id": "blog-posts",
+          "title": "Markdown blog posts",
+          "keywords": ["blog", "posts", "markdown", "collection", "front matter"]
+        },
+        {
+          "id": "tags",
+          "title": "Tag pages",
+          "keywords": ["tag", "tags", "pages", "collection", "list"]
+        },
+        {
+          "id": "feed",
+          "title": "Atom feed",
+          "keywords": ["feed", "atom", "rss", "subscribe", "plugin"]
+        },
+        {
+          "id": "syntax-highlighting",
+          "title": "Syntax highlighting",
+          "keywords": ["syntax", "highlighting", "code", "prism", "plugin"]
+        },
+        {
+          "id": "image-optimization",
+          "title": "Image optimization",
+          "keywords": ["image", "images", "optimization", "responsive", "webp"]
+        },
+        {
+          "id": "navigation",
+          "title": "Navigation",
+          "keywords": ["navigation", "menu", "links", "nav", "plugin"]
+        },
+        {
+          "id": "sitemap-seo",
+          "title": "Sitemap and metadata",
+          "keywords": ["sitemap", "metadata", "url", "canonical", "xml"]
+        }
+      ]
+    },
+    {
+      "id": "hexyl",
+      "repo": "sharkdp/hexyl",
+      "sha": "6ecc29b9c8c84d08a7e860f7f69c22b113b480ea",
+      "kind": "cli",
+      "description": "A command-line hex viewer that colors bytes by category.",
+      "groundTruthSource": "readme-author-written",
+      "groundTruth": [
+        {
+          "id": "colored-hex-dump",
+          "title": "Colored hex dump",
+          "keywords": ["hex", "dump", "color", "colored", "bytes"]
+        },
+        {
+          "id": "byte-categories",
+          "title": "Byte categories",
+          "keywords": ["null", "ascii", "printable", "whitespace", "category"]
+        },
+        {
+          "id": "range-selection",
+          "title": "Skip, length and block size",
+          "keywords": ["skip", "length", "block", "range", "offset"]
+        },
+        {
+          "id": "squeezing",
+          "title": "Squeezing repeated lines",
+          "keywords": ["squeeze", "squeezing", "repeated", "identical", "lines"]
+        },
+        {
+          "id": "panels-borders",
+          "title": "Panels and borders",
+          "keywords": ["panels", "border", "terminal", "width", "unicode"]
+        },
+        {
+          "id": "character-table",
+          "title": "Character tables",
+          "keywords": ["character", "table", "codepage", "encoding", "ascii"]
+        },
+        {
+          "id": "stdin-input",
+          "title": "File and standard input",
+          "keywords": ["stdin", "input", "file", "pipe", "read"]
+        }
+      ]
+    },
+    {
+      "id": "click",
+      "repo": "pallets/click",
+      "sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "kind": "library",
+      "description": "A Python library for composable command-line interfaces built from decorators.",
+      "groundTruthSource": "readme-author-written",
+      "groundTruth": [
+        {
+          "id": "commands-groups",
+          "title": "Commands and groups",
+          "keywords": ["command", "group", "decorator", "subcommand", "nested"]
+        },
+        {
+          "id": "options-arguments",
+          "title": "Options and arguments",
+          "keywords": ["option", "argument", "parameter", "default", "flag"]
+        },
+        {
+          "id": "parameter-types",
+          "title": "Parameter types",
+          "keywords": ["type", "choice", "path", "int", "convert"]
+        },
+        {
+          "id": "help-pages",
+          "title": "Automatic help pages",
+          "keywords": ["help", "usage", "automatic", "formatter", "text"]
+        },
+        {
+          "id": "prompts",
+          "title": "Prompts and confirmation",
+          "keywords": ["prompt", "confirm", "password", "input", "hidden"]
+        },
+        {
+          "id": "shell-completion",
+          "title": "Shell completion",
+          "keywords": ["completion", "shell", "bash", "zsh", "fish"]
+        },
+        {
+          "id": "context",
+          "title": "Context and state",
+          "keywords": ["context", "pass", "object", "state", "invoke"]
+        },
+        {
+          "id": "testing",
+          "title": "Testing utilities",
+          "keywords": ["testing", "runner", "invoke", "isolated", "output"]
+        }
+      ]
+    },
+    {
+      "id": "mobx",
+      "repo": "mobxjs/mobx",
+      "sha": "4df4257aede1ddb5bb4cf91ae99bb6319c2dd478",
+      "kind": "monorepo",
+      "description": "Transparent reactive state management, with React bindings, in a pnpm monorepo of packages.",
+      "groundTruthSource": "readme-author-written",
+      "groundTruth": [
+        {
+          "id": "observable-state",
+          "title": "Observable state",
+          "keywords": ["observable", "state", "makeobservable", "makeautoobservable", "track"]
+        },
+        {
+          "id": "computed-values",
+          "title": "Computed values",
+          "keywords": ["computed", "derived", "cache", "derivation", "getter"]
+        },
+        {
+          "id": "actions",
+          "title": "Actions",
+          "keywords": ["action", "actions", "mutate", "batch", "runinaction"]
+        },
+        {
+          "id": "reactions",
+          "title": "Reactions",
+          "keywords": ["autorun", "reaction", "when", "effect", "dispose"]
+        },
+        {
+          "id": "react-bindings",
+          "title": "React bindings",
+          "keywords": ["react", "observer", "component", "render", "hooks"]
+        },
+        {
+          "id": "collections",
+          "title": "Observable collections",
+          "keywords": ["array", "map", "set", "proxy", "collection"]
+        },
+        {
+          "id": "configuration",
+          "title": "Configuration and strict mode",
+          "keywords": ["configure", "enforceactions", "strict", "mode", "decorators"]
+        },
+        {
+          "id": "introspection",
+          "title": "Spy and introspection",
+          "keywords": ["spy", "observe", "intercept", "dependency", "trace"]
+        }
+      ]
+    }
+  ]
+}
