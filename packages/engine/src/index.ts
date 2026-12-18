@@ -177,6 +177,8 @@ export {
   openStore,
   type PeopleStore,
   type PutManifestOptions,
+  readScreenshots,
+  SCREENSHOTS_FILE,
   StaleArchitectureParentError,
   StaleParentError,
   StalePersonParentError,

@@ -14,6 +14,8 @@ export const REFUSAL_CODES = [
   "plan-generation-limit",
   "plan-refresh-limit",
   "plan-correction-limit",
+  "plan-resume-limit",
+  "pro-required",
   "monthly-cost-ceiling",
   "account-too-new",
   "platform-paused",
@@ -99,6 +101,16 @@ export const REFUSALS: Readonly<Record<RefusalCode, RefusalInfo>> = {
     retryable: false,
     message:
       "You have used your plan's corrections: 3 for each project on Free, 20 a month on Pro.",
+  },
+  "plan-resume-limit": {
+    status: 402,
+    retryable: false,
+    message: "You have used today's 3 free resume link previews. Try tomorrow or upgrade to Pro.",
+  },
+  "pro-required": {
+    status: 402,
+    retryable: false,
+    message: "Exporting a linked PDF or LaTeX resume requires RepoWiki Pro.",
   },
   "monthly-cost-ceiling": {
     status: 402,

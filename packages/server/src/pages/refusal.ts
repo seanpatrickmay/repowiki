@@ -13,6 +13,8 @@ const PLAN_LIMITS: ReadonlySet<RefusalCode> = new Set([
   "plan-project-limit",
   "plan-generation-limit",
   "plan-refresh-limit",
+  "plan-resume-limit",
+  "pro-required",
   "frozen",
   "repo-too-large",
 ]);

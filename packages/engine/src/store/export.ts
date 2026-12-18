@@ -1,4 +1,4 @@
-import { mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import {
   type Architecture,
@@ -13,6 +13,7 @@ import {
   SCHEMA_VERSION,
   WikiExport,
   type WikipediaSummary,
+  WikiScreenshots,
 } from "@repowiki/core";
 import { runTotals } from "@repowiki/llm";
 import { wikipediaTitlesIn } from "../link/index.ts";
@@ -20,9 +21,31 @@ import { EmptyStoreError } from "./errors.ts";
 import { withoutCitedEmails } from "./people.ts";
 import type { Store } from "./store.ts";
 
+/** The sandbox runner's record of a wiki's screenshots, beside its `export.json` (ADR-0024). */
+export const SCREENSHOTS_FILE = "screenshots.json";
+
 export interface ExportOptions {
   repo: string;
   exportedAt: string;
+  /** The capture to carry (default null); `writeExport` reads `screenshots.json` when absent. */
+  screenshots?: WikiScreenshots | null;
+}
+
+/**
+ * The capture recorded in `dir/screenshots.json`, or null when there is none. A file that does not
+ * parse throws, like any stored body; an image the file names but the disk lacks is dropped, so
+ * a page never links an image that is not there.
+ */
+export function readScreenshots(dir: string): WikiScreenshots | null {
+  const path = join(dir, SCREENSHOTS_FILE);
+  if (!existsSync(path)) return null;
+  const parsed = WikiScreenshots.parse(JSON.parse(readFileSync(path, "utf8")));
+  const byFeature = Object.fromEntries(
+    Object.entries(parsed.byFeature)
+      .map(([id, shots]) => [id, shots.filter((shot) => existsSync(join(dir, shot.file)))] as const)
+      .filter(([, shots]) => shots.length > 0),
+  );
+  return { report: parsed.report, byFeature };
 }
 
 /**
@@ -113,6 +136,16 @@ export function buildExport(store: Store, options: ExportOptions): WikiExport {
     const summary = store.getWikipediaSummary(title)?.summary;
     if (summary) wikipedia[title] = summary;
   }
+  const known = new Set(manifest.features.map((f) => f.id));
+  const screenshots =
+    options.screenshots === undefined || options.screenshots === null
+      ? null
+      : {
+          ...options.screenshots,
+          byFeature: Object.fromEntries(
+            Object.entries(options.screenshots.byFeature).filter(([id]) => known.has(id)),
+          ),
+        };
   const stored = store.getInFlight();
   const people = storedPeople(store, manifest);
   const agreed =
@@ -133,6 +166,7 @@ export function buildExport(store: Store, options: ExportOptions): WikiExport {
     runs: runTotals(store.listLedger()),
     inflight,
     people,
+    screenshots,
   });
 }
 
@@ -157,7 +191,11 @@ function writeAtomically(path: string, text: string): void {
  * the previous files in place. Returns the export it wrote.
  */
 export function writeExport(store: Store, outPath: string, options: ExportOptions): WikiExport {
-  const wiki = buildExport(store, options);
+  const wiki = buildExport(store, {
+    ...options,
+    screenshots:
+      options.screenshots === undefined ? readScreenshots(dirname(outPath)) : options.screenshots,
+  });
   mkdirSync(dirname(outPath), { recursive: true });
   writeAtomically(outPath, `${JSON.stringify(wiki, null, 2)}\n`);
   writeAtomically(join(dirname(outPath), LLMS_TXT_FILE), renderLlmsTxt(wiki, basename(outPath)));

@@ -29,6 +29,7 @@ import { jobRoutes } from "./routes/project-jobs.ts";
 import { projectRoutes } from "./routes/projects.ts";
 import { publicRoutes } from "./routes/public.ts";
 import { publishRoutes } from "./routes/publish.ts";
+import { resumeRoutes } from "./routes/resume.ts";
 import { siteRoutes } from "./routes/site.ts";
 import { flyRunner } from "./runner/fly-runner.ts";
 import { localRunner } from "./runner/local-runner.ts";
@@ -127,6 +128,7 @@ export function routeSets(deps: Deps): { app: Route[]; pages: Route[]; worker: R
       ...billingRoutes(deps),
       ...accountRoutes(deps),
       ...billingWebhookRoutes(deps),
+      ...resumeRoutes(deps),
     ],
     pages: [
       ...siteRoutes(deps),

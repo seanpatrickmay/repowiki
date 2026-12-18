@@ -375,3 +375,54 @@ describe("articleView section layout", () => {
     expect(withSections([]).leadHtml).not.toMatch(/<(p|ul|li)[ >]/);
   });
 });
+
+describe("articleView screenshots", () => {
+  const shot = (name: string) => ({
+    file: `screenshots/signals/${name}.png`,
+    caption: "Signals: the running app at /feed",
+    route: "/feed",
+    width: 1280,
+    height: 800,
+    sha256: "a".repeat(64),
+    capturedAt: "2026-12-17T00:00:00Z",
+  });
+  const report = (status: "captured" | "not-runnable") => ({
+    status,
+    reason: status === "captured" ? "1 screenshot" : "no web entry point",
+    stack: null,
+    at: "2026-12-17T00:00:00Z",
+  });
+
+  it("has no figures, and no Contents entry, without a capture", () => {
+    const view = articleView(site, page("signals"));
+    expect(view.figures).toEqual([]);
+    expect(view.toc.some((entry) => entry.anchor === "in-the-running-app")).toBe(false);
+  });
+
+  it("has no figures for a repository that was not runnable", () => {
+    const wiki = {
+      ...fixtureExport(),
+      screenshots: { report: report("not-runnable"), byFeature: {} },
+    };
+    const view = articleView(buildSiteModel(wiki, REPO), page("signals"));
+    expect(view.figures).toEqual([]);
+  });
+
+  it("lists the feature's screenshots with their captions, first in Contents", () => {
+    const wiki = {
+      ...fixtureExport(),
+      screenshots: { report: report("captured"), byFeature: { signals: [shot("feed")] } },
+    };
+    const view = articleView(buildSiteModel(wiki, REPO), page("signals"));
+    expect(view.figures).toEqual([
+      {
+        src: "/screenshots/signals/feed.png",
+        caption: "Signals: the running app at /feed",
+        alt: "Screenshot of Signal ingestion: /feed",
+        width: 1280,
+        height: 800,
+      },
+    ]);
+    expect(view.toc[0]).toEqual({ anchor: "in-the-running-app", title: "In the running app" });
+  });
+});

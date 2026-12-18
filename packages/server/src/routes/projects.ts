@@ -26,6 +26,7 @@ function resumeCard(profile: string, published: { slug: string; url: string }[])
     )
     .join("");
   return `<section class="card"><h2>Put it on your resume</h2>
+<p><strong>Auto-Link Your Resume (PDF or LaTeX):</strong> Upload your existing resume and let RepoWiki attach clickable project and feature links without changing your layout. <a href="/resume">Open Resume Auto-Linker</a></p>
 <p>Your entry: <code>${escapeHtml(profile)}</code></p>
 <p>LaTeX, in your header: <code>${escapeHtml(header)}</code> (needs only the hyperref package)</p>
 <ul class="plain">${items}</ul>

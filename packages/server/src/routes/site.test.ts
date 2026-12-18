@@ -24,7 +24,15 @@ describe("the public site (readiness: marketing pages)", () => {
     const home = String(reply.body);
     expect(home).toContain("Show recruiters what you actually built.");
     expect(home).toContain(`href="${deps.config.appOrigin}/auth/github"`);
+    expect(home).toContain(`href="${deps.config.appOrigin}/resume?sample=1"`);
+    expect(home).toContain("Try sample resume");
+    expect(home).toContain("Resume Auto-Linker");
+    expect(home).toContain("\\resumeItem{Built \\href{");
     expect(home).toContain('href="/example"');
+
+    const resumeRedirect = await call(app, { path: "/resume" });
+    expect(resumeRedirect.status).toBe(302);
+    expect(resumeRedirect.headers?.location).toBe(`${deps.config.appOrigin}/resume?sample=1`);
   });
 
   it("serves every page in the nav and footer, each with a title and the site's own style sheet", async () => {

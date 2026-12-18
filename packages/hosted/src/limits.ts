@@ -17,6 +17,8 @@ export interface PlanLimits {
   correctionsPerProject: number | null;
   /** Correction jobs an account may run a month, or null when only the per-project one applies. */
   correctionsPerMonth: number | null;
+  /** Resume auto-link previews allowed per UTC day, or null when unlimited (Pro). */
+  resumeMatchesPerDay: number | null;
   maxIndexedFiles: number;
   /** The hard monthly model-cost ceiling. */
   monthlyUsdMicros: number;
@@ -32,6 +34,7 @@ export const PLANS: Readonly<Record<Plan, PlanLimits>> = {
     rebuildsBeforePublish: 1,
     correctionsPerProject: 3,
     correctionsPerMonth: null,
+    resumeMatchesPerDay: 3,
     maxIndexedFiles: 1000,
     monthlyUsdMicros: 1_000_000,
   },
@@ -43,6 +46,7 @@ export const PLANS: Readonly<Record<Plan, PlanLimits>> = {
     rebuildsBeforePublish: 0,
     correctionsPerProject: null,
     correctionsPerMonth: 20,
+    resumeMatchesPerDay: null,
     maxIndexedFiles: 3000,
     monthlyUsdMicros: 4_000_000,
   },

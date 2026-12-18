@@ -7,6 +7,7 @@ import { Manifest } from "./manifest.ts";
 import { PeopleExport, peopleProblems } from "./person.ts";
 import { GitSha, IsoDateTime } from "./primitives.ts";
 import { Revision, TokenUsage } from "./revision.ts";
+import { WikiScreenshots } from "./screenshot.ts";
 import { SCHEMA_VERSION } from "./version.ts";
 import { WikipediaSummary } from "./wikipedia.ts";
 
@@ -61,6 +62,12 @@ export const WikiExport = z
      * a default, like `inflight`.
      */
     people: PeopleExport.nullable().default(null),
+    /**
+     * Screenshots of the running app, per feature, from the sandbox runner (ADR-0024), with how
+     * the capture ended; null when none was attempted. Added within schema version 3 with a
+     * default, like `people`.
+     */
+    screenshots: WikiScreenshots.nullable().default(null),
   })
   .superRefine((wiki, ctx) => {
     const known = new Set(wiki.manifest.features.map((f) => f.id));

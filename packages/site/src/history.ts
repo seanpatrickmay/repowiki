@@ -1,5 +1,5 @@
 import type { Revision } from "@repowiki/core";
-import { type ArticleView, articleView } from "./article.ts";
+import { type ArticleView, articleView, SCREENSHOTS_ANCHOR } from "./article.ts";
 import { type DiffRow, revisionDiff } from "./diff.ts";
 import { formatDate, formatNumber, shortSha } from "./format.ts";
 import { escapeHtml } from "./inline.ts";
@@ -81,6 +81,9 @@ export function oldRevisionView(site: SiteModel, featureId: string, n: number): 
   const notice = oldRevisionNotice(site, revision);
   return {
     ...view,
+    // The screenshots show today's app, not this revision.
+    figures: [],
+    toc: view.toc.filter((entry) => entry.anchor !== SCREENSHOTS_ANCHOR),
     // Main contributors are today's people: a past view shows none (the Task 35 ruling).
     infobox: view.infobox.filter((row) => row.label !== "Main contributors"),
     notice: view.notice === null ? notice : `${notice}<br>${view.notice}`,

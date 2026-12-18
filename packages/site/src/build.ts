@@ -19,7 +19,7 @@ import { authorEnv, type SiteAuthor } from "./author.ts";
 import { loadExport } from "./load.ts";
 import { writeSearchIndex } from "./search-index.ts";
 import { siteMarker } from "./site-format.ts";
-import { writeSiteRoot } from "./site-root.ts";
+import { copyScreenshots, withPresentScreenshots, writeSiteRoot } from "./site-root.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -135,13 +135,19 @@ export async function buildSite(
   validateOutDir(exportFile, outDir);
   // Without the work in flight, the pages are built from, and the root's export is, a copy of
   // the export with `inflight: null`: no private pull request title leaves in a shared site (R18).
-  const wiki = options.inflight === false ? { ...loaded, inflight: null } : loaded;
-  const scratch = options.inflight === false ? mkdtempSync(join(tmpdir(), "repowiki-site-")) : null;
+  // Screenshots whose image is not beside the export are dropped the same way: a page never links
+  // an image the site does not have (ADR-0024).
+  const present = withPresentScreenshots(loaded, dirname(exportFile));
+  const wiki = options.inflight === false ? { ...present, inflight: null } : present;
+  const scratch =
+    options.inflight === false || present !== loaded
+      ? mkdtempSync(join(tmpdir(), "repowiki-site-"))
+      : null;
   const pages = scratch === null ? exportFile : join(scratch, "export.json");
   try {
     // Inside the try, so a failed write (a full disk) still removes the scratch directory.
     if (scratch !== null) writeFileSync(pages, `${JSON.stringify(wiki)}\n`);
-    return await render(pages, outDir, repoUrl, wiki, base, author);
+    return await render(pages, outDir, repoUrl, wiki, base, author, dirname(exportFile));
   } finally {
     if (scratch !== null) rmSync(scratch, { recursive: true, force: true });
   }
@@ -155,6 +161,7 @@ async function render(
   wiki: WikiExport,
   base: string,
   author: string,
+  imagesFrom: string,
 ): Promise<BuildResult> {
   setBuildEnv(exportFile, repoUrl, base, author);
   const marker = siteMarker();
@@ -178,6 +185,7 @@ async function render(
   // build cut short (a half-written Pagefind index) is never taken for a current one.
   writeFileSync(`${outDir}/.repowiki-site`, "");
   writeSiteRoot(outDir, wiki);
+  copyScreenshots(outDir, wiki, imagesFrom);
   const result = await writeSearchIndex(outDir, base);
   writeFileSync(`${outDir}/.repowiki-site`, marker);
   return result;

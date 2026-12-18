@@ -603,6 +603,33 @@ ins {
   color: var(--text-muted);
 }
 
+/* Screenshots of the running app */
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.screenshot {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+}
+
+.screenshot figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .mp-map {
   margin-top: 1rem;
 }

@@ -13,6 +13,8 @@ This repo is also RepoWiki's own test subject, so its history must read cleanly.
 - `pnpm wiki:check <repo> [--out dir]` — check the stored wiki and its About article: every citation resolves with a matching hash, no link points nowhere
 - `pnpm wiki:update <repo> <rev> [--out dir] [--dry-run]` — move a stored wiki to a newer commit, rewriting only pages with stale claims, coverage gaps or changed files (live; prints its estimate first)
 - `pnpm site:build --export <export.json> [--out dir] [--base path] [--repo-url url]` · `pnpm site:preview` · `pnpm site:demo` — build and serve the static reader; no API key
+- `pnpm sandbox:capture --source <checkout> --out <wiki dir> (--export <export.json> | --eval-id <id>)` — boot a web repo in a hardened container (one at a time, Docker), capture a screenshot per documented feature into `<wiki dir>/screenshots/` and `screenshots.json`; a repo it cannot run is reported not-runnable
+- `pnpm eval:quality` · `pnpm standin:wiki` — the wiki-quality harness (fixed repo set, rubric, judge only with `--judge`) and an LLM-free stand-in wiki builder for it
 - `pnpm eval:run` · `pnpm eval:report` · `pnpm eval:accuracy` — the Q&A harness in `packages/eval`
 - `pnpm cassettes:record <test files>` — re-record LLM cassettes live (needs `ANTHROPIC_API_KEY` in `.env`; costs money; review the diff)
 
@@ -23,6 +25,7 @@ This repo is also RepoWiki's own test subject, so its history must read cleanly.
 - `packages/hosted` — the hosted product's rules as pure functions (entities, state transitions, authorization, URL rules, plan limits, refusals; Contract spec `2026-10-14-repowiki-hosted-contract-design.md`); depends on `core` and `zod` only: no I/O, clock or randomness
 - `packages/server` — the hosted web app, the worker's internal API and the LLM proxy (spec 2 `2026-10-14-repowiki-hosted-slice-design.md`): `node:http`, Postgres through `Db` (PGlite in tests and dev), every rule a call into `@repowiki/hosted`
 - `packages/worker` — the program a hosted job runs (spec 2 S9): lease, bare clone, then the engine CLIs through the server's LLM proxy with only the job token; reports through the internal API; `fixture` mode for the demo; never imports `server`
+- `packages/sandbox` — runs a repo in a hardened Docker container and captures feature screenshots with Playwright (ADR-0024); depends on `core` only; hosted use is held until a security review
 - `packages/llm` — the `Provider` interface, the Claude implementation (structured output, prompt caching, Message Batches), the `TokenLedger`, and record/replay cassettes
 - `packages/site` — the Astro static reader built from `export.json`
 - `packages/eval` — the Q&A harness comparing an agent reading the wiki with one reading the repo

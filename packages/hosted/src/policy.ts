@@ -49,6 +49,8 @@ export interface PolicyContext {
    * a revision that is no rebuild.
    */
   corrections?: number;
+  /** How many resume match previews this account has already run today (UTC), for `resume.match`. */
+  resumeMatchesToday?: number;
 }
 
 /** The GitHub user and repository an eligibility check must be about. */
@@ -128,6 +130,16 @@ export function authorize(action: Action, ctx: PolicyContext): Result<true> {
   const { account } = caller;
   if (account.status === "deleting") return refused("account-deleting");
   if (action === "repos.list" || action === "account.delete") return ok(true);
+  if (action === "resume.match") {
+    const limit = PLANS[account.plan].resumeMatchesPerDay;
+    if (limit !== null && (ctx.resumeMatchesToday ?? 0) >= limit) {
+      return refused("plan-resume-limit");
+    }
+    return ok(true);
+  }
+  if (action === "resume.export") {
+    return account.plan === "pro" ? ok(true) : refused("pro-required");
+  }
 
   if (ctx.project && ctx.ownerId !== undefined && ctx.ownerId !== ctx.project.accountId) {
     return refused("not-found");

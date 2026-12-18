@@ -129,6 +129,27 @@ export {
 export { type PublishInput, publish } from "./publish.ts";
 export { REFUSAL_CODES, REFUSALS, RefusalCode, type RefusalInfo } from "./refusals.ts";
 export { type Ok, ok, type Refused, type Result, refused } from "./result.ts";
+export {
+  CatalogFeature,
+  CatalogProject,
+  type CatalogTarget,
+  catalogTargets,
+  dayOf,
+  LinkConfidence,
+  PdfSpan,
+  ProposedLink,
+  RESUME_LIMITS,
+  ResumeCatalog,
+  ResumeFormat,
+  ResumeLinkPlan,
+  ResumeLinkStyle,
+  ResumeSpan,
+  ResumeUpload,
+  sanitizeLinkPlan,
+  TargetKind,
+  TexSpan,
+  validateResumeUpload,
+} from "./resume.ts";
 export { firstRevision, refreshRevision, reviewRevision } from "./revisions.ts";
 export {
   ECOSYSTEMS,
