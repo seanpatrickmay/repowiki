@@ -182,3 +182,15 @@ export function routeSlug(route: string): string {
     .slice(0, 60);
   return slug === "" ? "home" : slug;
 }
+
+/**
+ * `routeSlug`, made unique within `taken` (and added to it): `/` and `/home` both slug to `home`,
+ * so the second becomes `home-2` instead of overwriting the first image.
+ */
+export function uniqueSlug(route: string, taken: Set<string>): string {
+  const base = routeSlug(route);
+  let slug = base;
+  for (let n = 2; taken.has(slug); n += 1) slug = `${base}-${n}`;
+  taken.add(slug);
+  return slug;
+}

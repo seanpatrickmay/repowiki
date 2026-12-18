@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import type { Screenshot } from "@repowiki/core";
 import { type Browser, type BrowserContext, chromium } from "playwright-core";
-import { type PageInfo, routeSlug, type ShotPlan } from "./match.ts";
+import { type PageInfo, type ShotPlan, uniqueSlug } from "./match.ts";
 import type { ScreenshotSink } from "./sink.ts";
 
 const PLACEHOLDER_IMAGE =
@@ -34,9 +34,28 @@ export function findChromium(): string | null {
   return null;
 }
 
-export async function openBrowser(): Promise<Browser> {
+/** A proxy address nothing answers on: whatever the browser sends through it fails. */
+const DEAD_PROXY = "http://127.0.0.1:9";
+
+/**
+ * A browser for one sandboxed app at `origin`. The app's JavaScript runs here, on the host, so
+ * the route filter in `isolatedContext` is not enough: it does not see WebSockets or WebRTC.
+ * Every connection except to the app's own host and port goes to a dead proxy (`<-loopback>`
+ * sends other loopback ports through it too; a later bypass rule wins, so the app's comes last),
+ * and WebRTC may not use UDP outside a proxy.
+ */
+export async function openBrowser(origin: string): Promise<Browser> {
   const executablePath = findChromium() ?? undefined;
-  return chromium.launch({ executablePath, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  return chromium.launch({
+    executablePath,
+    args: [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      `--proxy-server=${DEAD_PROXY}`,
+      `--proxy-bypass-list=<-loopback>;${new URL(origin).host}`,
+      "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+    ],
+  });
 }
 
 /**
@@ -165,6 +184,7 @@ export async function captureShots(
 ): Promise<Record<string, Screenshot[]>> {
   const now = options.now ?? (() => new Date());
   const byFeature: Record<string, Screenshot[]> = {};
+  const slugs = new Map<string, Set<string>>();
   const page = await context.newPage();
   try {
     for (const shot of plan) {
@@ -174,7 +194,9 @@ export async function captureShots(
         await page.waitForTimeout(400);
         const body = await page.screenshot({ type: "png" });
         const taken = byFeature[shot.featureId] ?? [];
-        const name = `${routeSlug(shot.route)}.png`;
+        const names = slugs.get(shot.featureId) ?? new Set<string>();
+        slugs.set(shot.featureId, names);
+        const name = `${uniqueSlug(shot.route, names)}.png`;
         const file = `screenshots/${shot.featureId}/${name}`;
         await sink.put(file, body, "image/png");
         taken.push({

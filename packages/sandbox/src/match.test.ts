@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FeatureInput } from "./match.ts";
-import { captionFor, planShots, routeSlug, scorePage, tokens } from "./match.ts";
+import { captionFor, planShots, routeSlug, scorePage, tokens, uniqueSlug } from "./match.ts";
 
 const features: FeatureInput[] = [
   { id: "authentication", title: "Authentication", words: ["login", "register"] },
@@ -132,5 +132,15 @@ describe("routeSlug", () => {
   it("makes stable file-safe names", () => {
     expect(routeSlug("/")).toBe("home");
     expect(routeSlug("/auth/login?next=1")).toBe("auth-login-next-1");
+  });
+});
+
+describe("uniqueSlug", () => {
+  it("never gives two routes of one feature the same file name", () => {
+    const taken = new Set<string>();
+    expect(uniqueSlug("/", taken)).toBe("home");
+    expect(uniqueSlug("/home", taken)).toBe("home-2");
+    expect(uniqueSlug("/home/", taken)).toBe("home-3");
+    expect(uniqueSlug("/tags/", taken)).toBe("tags");
   });
 });

@@ -26,7 +26,9 @@ launch until quality improves (`repowiki-quality-before-publish`) needs a measur
   bind mount would also hand the container the host path. — Cost if wrong: one function.
 - **The browser stays on the host for now.** Ruling: Playwright (headless Chromium) drives the
   published loopback port; a request context allows same-origin only, replacing foreign images
-  with a placeholder and aborting other foreign requests. — Smallest slice that works on one
+  with a placeholder and aborting other foreign requests; since that filter does not see
+  WebSockets or WebRTC, Chromium also sends every connection but the app's `host:port` to a dead
+  proxy and keeps WebRTC off UDP. — Smallest slice that works on one
   machine. — Cost if wrong: production needs the browser in a container (a recommendation).
 - **Screenshots follow the generator's features.** Ruling: a deterministic matcher scores each
   discovered page against each feature (route, title, headings) and keeps the best, with

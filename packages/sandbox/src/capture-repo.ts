@@ -62,7 +62,7 @@ export async function captureRepo(options: CaptureRepoOptions): Promise<WikiScre
     throw error;
   }
   try {
-    const browser = await openBrowser();
+    const browser = await openBrowser(sandbox.url);
     try {
       let blocked = 0;
       const context = await isolatedContext(browser, sandbox.url, () => {
