@@ -6,7 +6,7 @@ import { featureLink, type SiteModel } from "./model.ts";
 import { inlineOptions } from "./preview.ts";
 import { backlinksHtml, citationHtml, collectReferences, markersHtml } from "./references.ts";
 import { ARTICLE_LAYOUTS, sectionHtml } from "./section-layout.ts";
-import { peopleFeatureUrl, personUrl } from "./urls.ts";
+import { peopleFeatureUrl, personUrl, withBase } from "./urls.ts";
 
 export const SECTION_TITLES: Record<Exclude<SectionKey, "lead">, string> = {
   overview: "Overview",
@@ -16,6 +16,8 @@ export const SECTION_TITLES: Record<Exclude<SectionKey, "lead">, string> = {
   history: "History",
   "known-limitations": "Known limitations",
 };
+
+export const SCREENSHOTS_ANCHOR = "in-the-running-app";
 
 export const STALE_NOTICE = "This section may be out of date.";
 
@@ -48,6 +50,11 @@ export interface ArticleView {
    * `<pre class="mermaid">`. Never `set:html`, and never given to Mermaid's `click` or links.
    */
   diagram: string | null;
+  /**
+   * Screenshots of the running app that show this feature (ADR-0024), each a captioned image the
+   * build copied beside the pages. `caption` and `alt` are plain text; `src` is under the base.
+   */
+  figures: { src: string; caption: string; alt: string; width: number; height: number }[];
   /** Plain text titles. */
   toc: { anchor: string; title: string }[];
   sections: SectionView[];
@@ -128,7 +135,15 @@ export function articleView(
     html: citationHtml(note.citation, site.repoUrl),
     backlinks: backlinksHtml(note),
   }));
+  const figures = (site.wiki.screenshots?.byFeature[revision.featureId] ?? []).map((shot) => ({
+    src: withBase(`/${shot.file}`),
+    caption: shot.caption,
+    alt: `Screenshot of ${title}: ${shot.route}`,
+    width: shot.width,
+    height: shot.height,
+  }));
   const toc = [
+    ...(figures.length > 0 ? [{ anchor: SCREENSHOTS_ANCHOR, title: "In the running app" }] : []),
     ...sections.map(({ anchor, title }) => ({ anchor, title })),
     ...(inflight === null ? [] : [{ anchor: IN_PROGRESS_ANCHOR, title: "In progress" }]),
     ...(seeAlso.length > 0 ? [{ anchor: "see-also", title: "See also" }] : []),
@@ -150,6 +165,7 @@ export function articleView(
       (claim) => stale.has(claim.id) || claim.supports.some((id) => stale.has(id)),
     ),
     diagram: revision.diagram,
+    figures,
     toc,
     sections,
     seeAlso,

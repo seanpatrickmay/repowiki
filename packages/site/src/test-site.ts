@@ -1,7 +1,15 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { WikiExport } from "@repowiki/core";
 import { fixtureExport } from "./test-fixtures.ts";
@@ -49,11 +57,17 @@ export function buildFixtureSite(
   extraArgs: readonly string[] = [],
   wikiExport: WikiExport = fixtureExport(),
   outName = "site",
+  /** Files written beside the export before the build (path relative to it → contents). */
+  beside: Readonly<Record<string, string>> = {},
 ): BuiltSite {
   const dir = mkdtempSync(join(tmpdir(), "repowiki-site-"));
   try {
     const exportFile = join(dir, "export.json");
     writeFileSync(exportFile, JSON.stringify(wikiExport, null, 2));
+    for (const [path, body] of Object.entries(beside)) {
+      mkdirSync(dirname(join(dir, path)), { recursive: true });
+      writeFileSync(join(dir, path), body);
+    }
     const outDir = join(dir, outName);
     const result = runCli(["build", "--export", exportFile, "--out", outDir, ...extraArgs]);
     if (result.status !== 0)

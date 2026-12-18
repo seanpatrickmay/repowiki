@@ -1,5 +1,5 @@
 ---
-import { type ArticleView, STALE_NOTICE } from "../article.ts";
+import { type ArticleView, SCREENSHOTS_ANCHOR, STALE_NOTICE } from "../article.ts";
 import { getSite } from "../site.ts";
 import { inProgressUrl } from "../urls.ts";
 import Diagram from "./Diagram.astro";
@@ -53,7 +53,19 @@ const { wiki } = getSite();
       </ol>
     </nav>
   )}
-  {view.sections.map((section) => (
+  {view.figures.length > 0 && (
+    <section aria-labelledby={SCREENSHOTS_ANCHOR}>
+      <h2 id={SCREENSHOTS_ANCHOR}>In the running app</h2>
+      <div class="screenshots">
+        {view.figures.map((figure) => (
+          <figure class="screenshot">
+            <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" />
+            <figcaption>{figure.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}{view.sections.map((section) => (
     <section aria-labelledby={section.anchor}>
       <h2 id={section.anchor}>{section.title}</h2>
       {section.stale && <div class="ambox ambox-stale" role="note">{STALE_NOTICE}</div>}
