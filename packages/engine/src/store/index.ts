@@ -11,7 +11,13 @@ export {
   UnknownManifestError,
   UnsupportedSchemaError,
 } from "./errors.ts";
-export { buildExport, type ExportOptions, writeExport } from "./export.ts";
+export {
+  buildExport,
+  type ExportOptions,
+  readScreenshots,
+  SCREENSHOTS_FILE,
+  writeExport,
+} from "./export.ts";
 export type { PeopleStore } from "./people.ts";
 export {
   addAliases,

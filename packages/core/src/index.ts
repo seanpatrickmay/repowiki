@@ -142,6 +142,15 @@ export {
 export { hasVisibleText, holdsEmail, normalizedText, withoutEmails } from "./plain-text.ts";
 export { GitSha, IsoDateTime, RepoPath, Sha256Hex } from "./primitives.ts";
 export { Infobox, Revision, RevisionReason, TokenUsage } from "./revision.ts";
+export {
+  CaptureReport,
+  CaptureStatus,
+  MAX_SCREENSHOTS_PER_FEATURE,
+  SCREENSHOT_CAPTION_MAX_LENGTH,
+  Screenshot,
+  ScreenshotFile,
+  WikiScreenshots,
+} from "./screenshot.ts";
 export { claimRuleViolations, Section, SectionKey } from "./section.ts";
 export { SCHEMA_VERSION } from "./version.ts";
 export {

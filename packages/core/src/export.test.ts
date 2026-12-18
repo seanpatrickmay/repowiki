@@ -30,6 +30,7 @@ function makeExport(overrides: Partial<WikiExport> = {}): WikiExport {
     runs: [],
     inflight: null,
     people: null,
+    screenshots: null,
     ...overrides,
   };
 }

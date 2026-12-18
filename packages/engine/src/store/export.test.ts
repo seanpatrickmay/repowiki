@@ -13,7 +13,7 @@ import {
 } from "@repowiki/core/test-fixtures";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { EmptyStoreError } from "./errors.ts";
-import { buildExport, writeExport } from "./export.ts";
+import { buildExport, readScreenshots, writeExport } from "./export.ts";
 import { openStore, type Store } from "./store.ts";
 
 const options = { repo: "next-chief-of-staff", exportedAt: "2026-09-30T21:00:00Z" };
@@ -225,5 +225,80 @@ describe("buildExport run totals (spec §6.4)", () => {
         tokens: { in: 1000, out: 200, cacheRead: 0, cacheWrite: 0 },
       },
     ]);
+  });
+});
+
+const SHOT_SHA = "a".repeat(64);
+function shot(feature: string, name: string) {
+  return {
+    file: `screenshots/${feature}/${name}.png`,
+    caption: `${feature} page`,
+    route: `/${name}`,
+    width: 1280,
+    height: 800,
+    sha256: SHOT_SHA,
+    capturedAt: "2026-12-17T00:00:00Z",
+  };
+}
+const report = (status: "captured" | "not-runnable") => ({
+  status,
+  reason: status === "captured" ? "2 screenshots" : "no web entry point",
+  stack: null,
+  at: "2026-12-17T00:00:00Z",
+});
+
+describe("screenshots (ADR-0024)", () => {
+  it("is null when there is no capture", () => {
+    seed();
+    expect(buildExport(store, options).screenshots).toBeNull();
+    expect(readScreenshots(dir)).toBeNull();
+  });
+
+  it("carries only shots of features in the manifest", () => {
+    seed();
+    const wiki = buildExport(store, {
+      ...options,
+      screenshots: {
+        report: report("captured"),
+        byFeature: { signals: [shot("signals", "home")], ghost: [shot("ghost", "x")] },
+      },
+    });
+    expect(Object.keys(wiki.screenshots?.byFeature ?? {})).toEqual(["signals"]);
+  });
+
+  it("reads screenshots.json and drops entries whose image file is missing", () => {
+    mkdirSync(join(dir, "screenshots", "signals"), { recursive: true });
+    writeFileSync(join(dir, "screenshots", "signals", "home.png"), "png");
+    writeFileSync(
+      join(dir, "screenshots.json"),
+      JSON.stringify({
+        report: report("captured"),
+        byFeature: {
+          signals: [shot("signals", "home"), shot("signals", "gone")],
+          deliverables: [shot("deliverables", "gone")],
+        },
+      }),
+    );
+    const read = readScreenshots(dir);
+    expect(read?.byFeature.signals?.map((s) => s.route)).toEqual(["/home"]);
+    expect(read?.byFeature.deliverables).toBeUndefined();
+  });
+
+  it("keeps a not-runnable report with no shots, and writeExport picks the file up", () => {
+    seed();
+    writeFileSync(
+      join(dir, "screenshots.json"),
+      JSON.stringify({ report: report("not-runnable"), byFeature: {} }),
+    );
+    const wiki = writeExport(store, join(dir, "export.json"), options);
+    expect(wiki.screenshots?.report.status).toBe("not-runnable");
+    expect(
+      WikiExport.parse(JSON.parse(readFileSync(join(dir, "export.json"), "utf8"))).screenshots,
+    ).toEqual(wiki.screenshots);
+  });
+
+  it("refuses a screenshots.json that does not parse", () => {
+    writeFileSync(join(dir, "screenshots.json"), JSON.stringify({ byFeature: {} }));
+    expect(() => readScreenshots(dir)).toThrow();
   });
 });
