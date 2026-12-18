@@ -74,7 +74,15 @@ const PAGE_SCRIPT = `(() => {
   const text = (el) => (el.textContent || "").replace(/\\s+/g, " ").trim();
   return {
     title: document.title || "",
-    headings: [...document.querySelectorAll("h1,h2,h3")].slice(0, 8).map(text).filter(Boolean),
+    headings: [...document.querySelectorAll("h1,h2,h3")]
+      .filter((el) => !el.closest("nav,header,footer,aside"))
+      .slice(0, 8)
+      .map(text)
+      .filter(Boolean),
+    signals: [
+      ...(document.querySelector("main pre code, main pre, article pre") ? ["code"] : []),
+      ...(document.querySelector("pre[class*=language-], pre code[class*=language-]") ? ["syntax highlighting"] : []),
+    ],
     links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href") || ""),
   };
 })()`;
@@ -120,9 +128,15 @@ export async function discoverPages(
         const found = (await page.evaluate(PAGE_SCRIPT)) as {
           title: string;
           headings: string[];
+          signals: string[];
           links: string[];
         };
-        pages.push({ route: next.route, title: found.title, headings: found.headings });
+        pages.push({
+          route: next.route,
+          title: found.title,
+          headings: found.headings,
+          signals: found.signals,
+        });
         if (next.depth >= maxDepth) continue;
         for (const href of found.links) {
           const route = asRoute(href, new URL(next.route, base));

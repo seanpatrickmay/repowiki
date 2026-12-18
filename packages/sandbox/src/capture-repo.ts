@@ -70,6 +70,11 @@ export async function captureRepo(options: CaptureRepoOptions): Promise<WikiScre
       });
       const pages = await discoverPages(context, sandbox.url);
       log(`discovered ${pages.length} pages`);
+      for (const p of pages) {
+        log(
+          `  ${p.route} "${p.title}" h=[${p.headings.join(" | ")}] s=[${(p.signals ?? []).join(", ")}]`,
+        );
+      }
       const shots = planShots(options.features, pages, { perFeature: options.perFeature });
       const byFeature = await captureShots(context, sandbox.url, shots, options.sink, { now, log });
       const count = Object.values(byFeature).reduce((n, list) => n + list.length, 0);

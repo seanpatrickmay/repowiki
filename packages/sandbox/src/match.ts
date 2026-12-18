@@ -13,6 +13,8 @@ export interface PageInfo {
   route: string;
   title: string;
   headings: string[];
+  /** Words for what the page visibly contains (code blocks, highlighting), beyond its headings. */
+  signals?: string[];
 }
 
 export interface ShotPlan {
@@ -73,7 +75,11 @@ export function scorePage(
     for (const t of found) matched.add(t);
     return found.length;
   };
-  const score = hits(page.route) * 3 + hits(page.title) * 2 + hits(page.headings.join(" "));
+  const score =
+    hits(page.route) * 3 +
+    hits(page.title) * 2 +
+    hits(page.headings.join(" ")) +
+    hits((page.signals ?? []).join(" "));
   return { score, distinct: matched.size };
 }
 
@@ -116,6 +122,35 @@ export function planShots(
       distinct: best.distinct,
     });
     chosen.set(best.feature.id, list);
+  }
+  const byBest = (a: ShotPlan, b: ShotPlan) => b.score - a.score || a.route.localeCompare(b.route);
+  // Coverage first: a feature left without a page may take one from a feature that has spare
+  // pages (the donor always keeps its best), so a broad feature does not starve a narrow one.
+  for (const feature of features) {
+    if ((chosen.get(feature.id) ?? []).length > 0) continue;
+    let pick: { page: PageInfo; score: number; distinct: number; owner: string } | null = null;
+    for (const page of pages) {
+      const { score, distinct } = scorePage(feature, page);
+      if (score < minScore || (pick !== null && score <= pick.score)) continue;
+      const owner = [...chosen].find(([, list]) => list.some((c) => c.route === page.route));
+      if (!owner || owner[1].length < 2) continue;
+      if ([...owner[1]].sort(byBest)[0]?.route === page.route) continue;
+      pick = { page, score, distinct, owner: owner[0] };
+    }
+    if (pick === null) continue;
+    chosen.set(
+      pick.owner,
+      (chosen.get(pick.owner) ?? []).filter((c) => c.route !== pick.page.route),
+    );
+    chosen.set(feature.id, [
+      {
+        featureId: feature.id,
+        route: pick.page.route,
+        caption: captionFor(feature, pick.page),
+        score: pick.score,
+        distinct: pick.distinct,
+      },
+    ]);
   }
   const plan: ShotPlan[] = [];
   for (const feature of features) {

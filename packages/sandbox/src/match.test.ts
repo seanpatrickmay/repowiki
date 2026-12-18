@@ -23,6 +23,12 @@ describe("scorePage", () => {
     expect(scorePage(f, { route: "/", title: "Login", headings: [] }).score).toBe(2);
     expect(scorePage(f, { route: "/", title: "", headings: ["Login"] }).score).toBe(1);
   });
+  it("counts what the page visibly contains, so a code-block page can show a syntax feature", () => {
+    const f: FeatureInput = { id: "syn", title: "Syntax highlighting", words: ["code", "prism"] };
+    const post = { route: "/blog/third/", title: "Third post", headings: ["Code"] };
+    expect(scorePage(f, post).score).toBe(1);
+    expect(scorePage(f, { ...post, signals: ["code", "syntax highlighting"] }).score).toBe(4);
+  });
   it("scores zero for a feature with no words", () => {
     expect(
       scorePage({ id: "x", title: "", words: [] }, { route: "/a", title: "a", headings: [] }),
@@ -78,6 +84,30 @@ describe("planShots", () => {
 
   it("is deterministic", () => {
     expect(planShots(features, pages)).toEqual(planShots(features, [...pages]));
+  });
+});
+
+describe("planShots coverage", () => {
+  const blog: FeatureInput = { id: "posts", title: "Blog posts", words: ["blog", "post"] };
+  const syntax: FeatureInput = { id: "syn", title: "Syntax highlighting", words: ["code"] };
+  const post = (n: string, signals: string[] = []) => ({
+    route: `/blog/${n}/`,
+    title: `Post ${n}`,
+    headings: [`Post ${n}`],
+    signals,
+  });
+
+  it("lets a feature with no page take a spare one from a broader feature", () => {
+    const pages = [post("a"), post("b", ["code", "syntax highlighting"])];
+    const plan = planShots([blog, syntax], pages);
+    expect(plan.map((p) => [p.featureId, p.route])).toEqual([
+      ["posts", "/blog/a/"],
+      ["syn", "/blog/b/"],
+    ]);
+  });
+  it("never takes the donor's only or best page", () => {
+    const plan = planShots([blog, syntax], [post("b", ["code", "syntax highlighting"])]);
+    expect(plan.map((p) => p.featureId)).toEqual(["posts"]);
   });
 });
 
