@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { WikiExport, WikiScreenshots } from "@repowiki/core";
 import { quality } from "@repowiki/eval";
-import { captureRepo, type FeatureInput, fsSink, RunPlan } from "@repowiki/sandbox";
+import { captureRepo, type FeatureInput, fsSink, IMAGES, RunPlan } from "@repowiki/sandbox";
 import { CliError } from "./manifest-cli.ts";
 import { resolveOutDir } from "./out-dir.ts";
 import { exitWithError } from "./wiki-cli.ts";
@@ -48,8 +48,8 @@ async function main(): Promise<void> {
       const python = /flask|python/.test(hint.stack);
       plan = RunPlan.parse({
         stack: hint.stack,
-        installImage: node ? "node:22-alpine" : "python:3.12-slim",
-        runImage: node ? "node:22-alpine" : python ? "python:3.12-slim" : "python:3.12-alpine",
+        installImage: node ? IMAGES.node : IMAGES.pythonSlim,
+        runImage: node ? IMAGES.node : python ? IMAGES.pythonSlim : IMAGES.python,
         install: hint.install,
         start: hint.start,
         port: hint.port,

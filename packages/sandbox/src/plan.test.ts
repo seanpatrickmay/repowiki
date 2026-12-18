@@ -2,7 +2,7 @@ import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assertImageAllowed, detectPlan } from "./plan.ts";
+import { assertImageAllowed, detectPlan, IMAGES } from "./plan.ts";
 
 async function repo(files: Record<string, string>): Promise<string> {
   const dir = await mkdtemp(join(tmpdir(), "plan-"));
@@ -45,7 +45,10 @@ describe("detectPlan", () => {
 
 describe("assertImageAllowed", () => {
   it("allows the pinned images only", () => {
-    expect(() => assertImageAllowed("node:22-alpine")).not.toThrow();
+    expect(() => assertImageAllowed(IMAGES.node)).not.toThrow();
     expect(() => assertImageAllowed("ubuntu:latest")).toThrow();
+    // A bare tag is refused: only the digest-pinned reference runs.
+    expect(() => assertImageAllowed("node:22-alpine")).toThrow();
+    for (const image of Object.values(IMAGES)) expect(image).toMatch(/@sha256:[0-9a-f]{64}$/);
   });
 });

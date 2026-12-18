@@ -12,7 +12,7 @@ import {
   hardenedRunArgs,
   SANDBOX_LABEL,
 } from "./docker.ts";
-import { RunPlan } from "./plan.ts";
+import { IMAGES, RunPlan } from "./plan.ts";
 import { NotRunnable, runOnce, startSandbox } from "./run.ts";
 
 const cli = dockerCli();
@@ -20,7 +20,7 @@ const available = await dockerAvailable(cli);
 const CANARY = "repowiki-canary-9f3a";
 process.env.REPOWIKI_CANARY_SECRET = CANARY;
 const run = `t${Date.now().toString(36)}`;
-const IMAGE = "python:3.12-alpine";
+const IMAGE = IMAGES.python;
 
 let seq = 0;
 const spec = (command: string[], over: Partial<ContainerSpec> = {}): ContainerSpec => ({
@@ -244,7 +244,7 @@ describe.skipIf(!available)("a whole sandbox run (docker)", () => {
     "LIVE: an install reaches the npm registry through the proxy and no other host",
     async () => {
       const ok = await startSandbox(
-        plan({ installImage: "node:22-alpine", install: ["npm view left-pad version"] }),
+        plan({ installImage: IMAGES.node, install: ["npm view left-pad version"] }),
         src,
         {},
       ).catch((error: unknown) => error);
@@ -252,7 +252,7 @@ describe.skipIf(!available)("a whole sandbox run (docker)", () => {
       if (!(ok instanceof Error)) await (ok as { stop(): Promise<void> }).stop();
       const blocked = await startSandbox(
         plan({
-          installImage: "node:22-alpine",
+          installImage: IMAGES.node,
           install: ["npm view left-pad version --registry=https://example.com/ --fetch-retries=0"],
         }),
         src,

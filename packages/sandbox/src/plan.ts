@@ -20,13 +20,22 @@ export const RunPlan = z.object({
 });
 export type RunPlan = z.infer<typeof RunPlan>;
 
+/**
+ * The images the sandbox runs, pinned by digest (multi-arch index) so a retagged or compromised
+ * tag upstream cannot change what starts. Bump a digest deliberately, in its own commit.
+ */
+export const IMAGES = {
+  node: "node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+  python:
+    "python:3.12-alpine@sha256:f78d4aeebc7903c6a445e7480e2d765dc0f67e6d235564e66f1f556172e60612",
+  pythonSlim:
+    "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  socat:
+    "alpine/socat:latest@sha256:0e7fa20211dba39c1759e602901c4b0121a17ab626cdce7f2c001ad73a5f6771",
+} as const;
+
 /** Images the sandbox will run; nothing else is pulled or started. */
-export const IMAGE_ALLOWLIST: readonly string[] = [
-  "node:22-alpine",
-  "python:3.12-alpine",
-  "python:3.12-slim",
-  "alpine/socat:latest",
-];
+export const IMAGE_ALLOWLIST: readonly string[] = Object.values(IMAGES);
 
 export function assertImageAllowed(image: string): void {
   if (!IMAGE_ALLOWLIST.includes(image))
@@ -41,8 +50,8 @@ const exists = async (dir: string, name: string) =>
     () => false,
   );
 
-const NODE = "node:22-alpine";
-const PYTHON = "python:3.12-alpine";
+const NODE = IMAGES.node;
+const PYTHON = IMAGES.python;
 
 /**
  * Decide, from the files alone (nothing is executed), whether and how a repository can be

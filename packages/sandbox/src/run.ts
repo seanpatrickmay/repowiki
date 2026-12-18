@@ -8,7 +8,7 @@ import {
   hardenedRunArgs,
   SANDBOX_LABEL,
 } from "./docker.ts";
-import { assertImageAllowed, type RunPlan } from "./plan.ts";
+import { assertImageAllowed, IMAGES, type RunPlan } from "./plan.ts";
 
 const PROXY_PORT = 3128;
 const RELAY_PORT = 8080;
@@ -157,7 +157,7 @@ export async function startSandbox(
       cli,
       hardenedRunArgs({
         name: names.holder,
-        image: "python:3.12-alpine",
+        image: IMAGES.python,
         runId,
         detach: true,
         network: "none",
@@ -172,7 +172,7 @@ export async function startSandbox(
       cli,
       {
         name: names.load,
-        image: "python:3.12-alpine",
+        image: IMAGES.python,
         runId,
         network: "none",
         interactive: true,
@@ -198,7 +198,7 @@ export async function startSandbox(
         cli,
         hardenedRunArgs({
           name: names.proxy,
-          image: "node:22-alpine",
+          image: IMAGES.node,
           network: "bridge",
           runId,
           detach: true,
@@ -284,7 +284,7 @@ export async function startSandbox(
       cli,
       hardenedRunArgs({
         name: names.relay,
-        image: "alpine/socat:latest",
+        image: IMAGES.socat,
         runId,
         detach: true,
         network: "bridge",
