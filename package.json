@@ -27,6 +27,8 @@
     "eval:run": "node --env-file-if-exists=.env scripts/eval-run.ts",
     "eval:report": "node scripts/eval-report.ts",
     "eval:accuracy": "node scripts/eval-accuracy.ts",
+    "eval:quality": "node --env-file-if-exists=.env scripts/eval-quality.ts",
+    "sandbox:capture": "node scripts/sandbox-capture.ts",
     "cassettes:record": "REPOWIKI_CASSETTE=record node --env-file=.env node_modules/vitest/vitest.mjs run",
     "site:build": "node packages/site/src/cli.ts build",
     "site:preview": "node packages/site/src/cli.ts preview",
@@ -38,7 +40,8 @@
     "hosted:worker": "node packages/worker/src/main.ts",
     "hosted:profile": "node scripts/hosted-profile.ts",
     "example:snapshot": "node scripts/example-snapshot.ts",
-    "example:upload": "node scripts/example-upload.ts"
+    "example:upload": "node scripts/example-upload.ts",
+    "standin:wiki": "node scripts/standin-wiki.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
@@ -48,6 +51,7 @@
     "@repowiki/hosted": "workspace:*",
     "@repowiki/llm": "workspace:*",
     "@repowiki/query": "workspace:*",
+    "@repowiki/sandbox": "workspace:*",
     "@repowiki/server": "workspace:*",
     "@repowiki/worker": "workspace:*",
     "@types/node": "24.19.0",

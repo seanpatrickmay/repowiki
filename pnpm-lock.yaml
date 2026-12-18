@@ -32,6 +32,9 @@ importers:
       '@repowiki/query':
         specifier: workspace:*
         version: link:packages/query
+      '@repowiki/sandbox':
+        specifier: workspace:*
+        version: link:packages/sandbox
       '@repowiki/server':
         specifier: workspace:*
         version: link:packages/server
@@ -143,6 +146,18 @@ importers:
       '@repowiki/engine':
         specifier: workspace:*
         version: link:../engine
+
+  packages/sandbox:
+    dependencies:
+      '@repowiki/core':
+        specifier: workspace:*
+        version: link:../core
+      playwright-core:
+        specifier: 1.66.1
+        version: 1.66.1
+      zod:
+        specifier: 4.6.5
+        version: 4.6.5
 
   packages/server:
     dependencies:
@@ -1921,6 +1936,11 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   points-on-curve@0.2.0:
     resolution: {integrity: sha512-0mYKnYYe9ZcqMCWhUjItv/oHjvgEsfKvnUTg8sAtnHr3GVy7rGkXCb6d5cSyqrWqL4k81b9CPg3urd+T7aop3A==}
@@ -3953,6 +3973,8 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
+
+  playwright-core@1.66.1: {}
 
   points-on-curve@0.2.0: {}
 
